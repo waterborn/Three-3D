@@ -1,0 +1,133 @@
+/* 10 组动作视频页面共用 HUD 样式 */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #02030a;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+}
+
+/* 暗角氛围层（画布之上、HUD 之下） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(130, 160, 200, 0.05), transparent 55%),
+    radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: rgba(220, 235, 255, 0.82);
+}
+
+.back-link {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  pointer-events: auto;
+  color: rgba(180, 210, 255, 0.62);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #9fe8ff;
+}
+
+.case-title {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  max-width: 60vw;
+  text-align: right;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(180, 210, 255, 0.66);
+}
+
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: 280px;
+  max-width: 60vw;
+  height: 2px;
+  transform: translateX(-50%);
+  background: rgba(140, 180, 230, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #35c8ff, #b06bff);
+  border-radius: 2px;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 38px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(160, 195, 235, 0.45);
+  white-space: nowrap;
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* 浅色背景场景（摄影棚）使用深色 HUD */
+body.light-ui .back-link {
+  color: rgba(28, 44, 72, 0.72);
+}
+
+body.light-ui .back-link:hover {
+  color: #0a63c9;
+}
+
+body.light-ui .case-title {
+  color: rgba(28, 44, 72, 0.75);
+}
+
+body.light-ui .hint {
+  color: rgba(28, 44, 72, 0.55);
+}
+
+body.light-ui .progress {
+  background: rgba(28, 44, 72, 0.18);
+}
+
+body.light-ui::after {
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(30, 40, 60, 0.16) 100%);
+}

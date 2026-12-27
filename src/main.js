@@ -16,7 +16,7 @@ const camera = new THREE.PerspectiveCamera(
   100
 );
 camera.position.set(3.2, 2.6, 4.2);
-camera.lookAt(0, 0, 0);
+camera.lookAt(-0.6, 0, 0); // 略微偏转，让立方体位于首页目录右侧
 
 // 渲染器
 const renderer = new THREE.WebGLRenderer({ antialias: true });
